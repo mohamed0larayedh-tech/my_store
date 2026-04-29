@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">لوحة التحكم - متجري</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- طبقة صورة الخلفية -->
+    <div id="bg-image-layer" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -2; background-size: cover; background-position: center top; background-repeat: no-repeat;"></div>
+
+    <!-- خلفية الكرات المضيئة -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+
+    <!-- زر تبديل الوضع (مطابق تماماً لصفحة الزبون) -->
+    <div class="theme-switch-wrapper">
+        <div id="theme-toggle" class="theme-switch">
+            <div class="theme-switch-knob">
+                <span class="theme-switch-icon sun">☀️</span>
+                <span class="theme-switch-icon moon">🌙</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- أيقونة الترس العائمة لفتح القائمة المنبثقة -->
+    <div style="position: fixed; top: 25px; left: 25px; z-index: 999;">
+        <span id="gear-icon" style="font-size: 2.2rem; cursor: pointer; display: flex; justify-content: center; align-items: center; width: 65px; height: 65px; transition: transform 0.3s; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(15px); border-radius: 50%; box-shadow: 0 8px 32px rgba(0,0,0,0.4);" title="الإعدادات">⚙️</span>
+    </div>
+
+    <div class="container" style="padding-top: 80px;">
+        <!-- محتوى لوحة الإدارة -->
+        <main id="admin-content" style="display: block;">
+            <!-- لوحة الإحصائيات -->
+            <div class="stats-dashboard" style="margin-bottom: 30px;">
+                <div class="stat-card">
+                    <h3 id="stat-total-products">0</h3>
+                    <p>📦 إجمالي المنتجات</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-total-stock">0</h3>
+                    <p>📊 إجمالي المخزون</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-low-stock">0</h3>
+                    <p>⚠️ منتجات منخفضة المخزون (≤5)</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-out-stock">0</h3>
+                    <p>❌ منتجات غير متوفرة</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-avg-rating">0</h3>
+                    <p>⭐ متوسط التقييم العام</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-top-selling">-</h3>
+                    <p>🏆 الأكثر مبيعاً</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-best-rated">-</h3>
+                    <p>✨ الأعلى تقييماً</p>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 25px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; flex-wrap: wrap; gap: 15px;">
+                    <h2>📋 قائمة المنتجات</h2>
+                    <button id="quick-add-product" class="btn btn-primary" style="display: flex; align-items: center; gap: 8px;">
+                        <span>➕</span> إضافة منتج جديد
+                    </button>
+                </div>
+                <div id="admin-products" class="admin-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- منتجات الإدارة ستظهر هنا -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 1. نافذة الإعدادات الرئيسية (تفتح عند الضغط على الترس) -->
+    <div id="settings-menu-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel" style="max-width: 700px; padding: 50px;">
+            <button id="close-settings-menu" class="close-glass-btn" style="position:absolute; top: 15px; left: 15px; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; border: none; cursor: pointer;">✕</button>
+            <h2 style="text-align: center; margin-bottom: 40px; font-size: 2.2rem;">لوحة تحكم المدير ⚙️</h2>
+            
+            <div class="settings-grid">
+                <div class="settings-card" id="btn-add-product">
+                    <i>📦</i>
+                    <h3>إضافة منتج</h3>
+                    <p>أضف منتجات جديدة للمتجر</p>
+                </div>
+                <div class="settings-card" id="btn-customize-store">
+                    <i>🎨</i>
+                    <h3>تخصيص الواجهة</h3>
+                    <p>تغيير الخلفية واسم المتجر</p>
+                </div>
+                <div class="settings-card" id="btn-contact-settings">
+                    <i>💬</i>
+                    <h3>طرق الطلب</h3>
+                    <p>تحديد طريقة تلقي الطلبات</p>
+                </div>
+                <div class="settings-card" onclick="window.location.href='index.html'">
+                    <i>🏪</i>
+                    <h3>زيارة المتجر</h3>
+                    <p>معاينة المتجر كزبون</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة تخصيص المتجر -->
+    <div id="customize-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 1100px; padding: 40px;">
+            <button id="close-customize-modal" class="close-glass-btn" style="position:absolute; top: 15px; left: 15px; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; z-index: 10; cursor: pointer;">✕</button>
+            <h2 style="margin-bottom: 30px; font-size: 1.8rem; font-weight: bold; text-align: center;">تخصيص الواجهة 🎨</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;" class="customize-grid">
+                <form id="customize-form" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div class="form-group">
+                            <label>اسم المتجر الرئيسي</label>
+                            <input type="text" id="c-store-name" class="form-control" placeholder="مثال: بوتيك الأناقة">
+                        </div>
+                        <div class="form-group">
+                            <label>الوصف أو الشعار الفرعي</label>
+                            <input type="text" id="c-store-subtitle" class="form-control" placeholder="مثال: أحدث صيحات الموضة بين يديك">
+                        </div>
+                        <div class="form-group">
+                            <label>ارفع صورة من جهازك</label>
+                            <input type="file" id="c-store-bg" class="form-control" accept="image/*">
+                            <small>* إذا قمت برفع صورة، ستلغي الخلفيات الجاهزة أدناه.</small>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label>أو اختر من الخلفيات الجاهزة 🎨</label>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <div class="preset-bg-btn" data-bg="none" style="width: 55px; height: 55px; border-radius: 15px; cursor: pointer; background: #0f172a; border: 2px solid rgba(255,255,255,0.2); position: relative; overflow: hidden;" title="الكرات المضيئة (افتراضي)">
+                                    <div style="position: absolute; top: 5px; left: 5px; width: 20px; height: 20px; border-radius: 50%; background: #ff4757; filter: blur(5px);"></div>
+                                    <div style="position: absolute; bottom: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%; background: #4e54c8; filter: blur(5px);"></div>
+                                </div>
+                                <div class="preset-bg-btn" data-bg="linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)" style="width: 55px; height: 55px; border-radius: 15px; cursor: pointer; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border: 2px solid rgba(255,255,255,0.2);"></div>
+                                <div class="preset-bg-btn" data-bg="linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)" style="width: 55px; height: 55px; border-radius: 15px; cursor: pointer; background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); border: 2px solid rgba(255,255,255,0.2);"></div>
+                                <div class="preset-bg-btn" data-bg="url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000')" style="width: 55px; height: 55px; border-radius: 15px; cursor: pointer; background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=100'); background-size: cover; border: 2px solid rgba(255,255,255,0.2);"></div>
+                                <div class="preset-bg-btn" data-bg="url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1000')" style="width: 55px; height: 55px; border-radius: 15px; cursor: pointer; background-image: url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=100'); background-size: cover; border: 2px solid rgba(255,255,255,0.2);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 14px; font-size: 1.1rem;">🚀 تطبيق وحفظ الواجهة</button>
+                </form>
+
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 20px;">
+                        <button type="button" id="preview-desktop-btn" class="btn btn-glass">💻 حاسوب</button>
+                        <button type="button" id="preview-mobile-btn" class="btn btn-glass">📱 هاتف</button>
+                    </div>
+
+                    <div id="preview-container" style="border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; overflow: hidden; position: relative; height: 400px; display: flex; flex-direction: column; background: #0f172a; transition: 0.5s ease; width: 100%;">
+                        <div id="preview-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center top; z-index: 1;"></div>
+                        <div id="preview-blobs" style="position: absolute; top:0; left:0; width: 100%; height: 100%; z-index: 1; overflow: hidden;">
+                            <div style="position: absolute; width: 150px; height: 150px; background: #ff4757; filter: blur(30px); border-radius: 50%; top: -20px; left: -20px; opacity: 0.5;"></div>
+                            <div style="position: absolute; width: 200px; height: 200px; background: #4e54c8; filter: blur(40px); border-radius: 50%; bottom: -50px; right: -20px; opacity: 0.5;"></div>
+                        </div>
+                        <div style="position: relative; z-index: 2; padding: 30px 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
+                            <h1 id="preview-title" style="font-size: 2rem; font-weight: bold; text-shadow: 0 4px 10px rgba(0,0,0,0.5); margin-bottom: 10px; color: white;">بوتيك الأناقة</h1>
+                            <p id="preview-subtitle" style="font-size: 0.9rem; opacity: 0.9; color: white;">أحدث صيحات الموضة</p>
+                            <div style="margin-top: auto; width: 90%; height: 120px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 20px 20px 0 0; border: 1px solid rgba(255,255,255,0.3); border-bottom: none; display: flex; justify-content: center; align-items: flex-start; padding-top: 20px;">
+                                <h2 style="font-size: 0.85rem; opacity: 0.8; color: white;">المنتجات ستظهر هنا</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة إعدادات التواصل والطلب -->
+    <div id="contact-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; padding: 40px;">
+            <button id="close-contact-modal" class="close-glass-btn" style="position:absolute; top: 15px; left: 15px; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; z-index: 10; cursor: pointer;">✕</button>
+            <h2 style="margin-bottom: 30px; font-size: 1.8rem; font-weight: bold; text-align: center;">طرق الطلب والتواصل 💬</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label>طريقة التواصل المفضلة</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 5px;" id="contact-method-buttons">
+                        <button type="button" class="btn btn-glass contact-method-btn active-method" data-value="whatsapp" style="flex: 1; min-width: 110px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>واتساب</span>
+                        </button>
+                        <button type="button" class="btn btn-glass contact-method-btn" data-value="email" style="flex: 1; min-width: 110px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>إيميل</span>
+                        </button>
+                        <button type="button" class="btn btn-glass contact-method-btn" data-value="messenger" style="flex: 1; min-width: 110px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                            <span>ماسنجر</span>
+                        </button>
+                    </div>
+                    <input type="hidden" id="contact-method" value="whatsapp">
+                </div>
+                <div class="form-group">
+                    <label>الرقم / البريد / اسم المستخدم</label>
+                    <input type="text" id="contact-value" class="form-control" placeholder="مثال: +216XXXXXXXX أو user@mail.com" value="+216">
+                    <small>للواتساب، اكتب الرقم مع رمز الدولة (مثال: +216XXXXXXXX)</small>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>رسالة الطلب الافتراضية</label>
+                    <textarea id="contact-message" class="form-control" rows="4" placeholder="مرحباً، أود طلب:\n{اسم_المنتج}\nالسعر: {السعر}\nالمقاس: {المقاس}"></textarea>
+                    <small>المتغيرات المتاحة: {اسم_المنتج} , {السعر} , {المقاس}</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px; padding: 14px;">💾 حفظ الإعدادات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. نافذة إضافة/تعديل المنتج المنبثقة -->
+    <div id="admin-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; display: block; padding: 30px;">
+            <button id="close-admin-modal" class="close-glass-btn" style="position:absolute; top: 15px; left: 15px; border-radius: 50%; width: 40px; height: 40px; padding: 0; font-size: 1.2rem; z-index: 10; cursor: pointer;">✕</button>
+            
+            <h2 id="form-title" style="margin-bottom: 20px;">➕ إضافة منتج جديد</h2>
+            <form id="add-product-form">
+                <input type="hidden" id="edit-id" value="">
+                <div class="form-group">
+                    <label>🏷️ اسم المنتج</label>
+                    <input type="text" id="p-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>💰 السعر ($)</label>
+                    <input type="number" id="p-price" class="form-control" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>📦 المخزون المتوفر</label>
+                    <input type="number" id="p-stock" class="form-control" value="10" min="0" required>
+                    <small>عدد القطع المتوفرة في المخزون</small>
+                </div>
+                <div class="form-group">
+                    <label>📏 المقاسات المتوفرة</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 14px;">
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="sizes" value="S"> S</label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="sizes" value="M"> M</label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="sizes" value="L"> L</label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="sizes" value="XL"> XL</label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="sizes" value="XXL"> XXL</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>🖼️ صور المنتج (يمكنك تحديد أكثر من صورة)</label>
+                    <input type="file" id="p-image-file" class="form-control" accept="image/*" multiple required>
+                    <small id="image-hint" style="display: none;">اتركه فارغاً إذا كنت لا تود تغيير الصور الحالية.</small>
+                </div>
+                <div class="form-group">
+                    <label>📝 الوصف</label>
+                    <textarea id="p-desc" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; margin-top: 10px; font-size: 1.1rem; padding: 14px;">➕ إضافة المنتج</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- حاوية الإشعارات -->
+    <div class="toast-container"></div>
+
+    <style>
+        .close-glass-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .close-glass-btn:hover {
+            background: rgba(239, 68, 68, 0.8);
+            border-color: #ef4444;
+            transform: rotate(90deg) scale(1.1);
+        }
+        body.light-mode .close-glass-btn {
+            background: rgba(0,0,0,0.08);
+            border-color: rgba(0,0,0,0.15);
+            color: #1e293b;
+        }
+        body.light-mode .close-glass-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+    </style>
+
+    <script src="admin.js"></script>
+</body>
+</html>

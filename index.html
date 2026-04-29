@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">المتجر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- طبقة صورة الخلفية -->
+    <div id="bg-image-layer" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -3; background-size: cover; background-position: center top; background-repeat: no-repeat; transition: 0.5s;"></div>
+
+    <!-- زر تبديل الوضع (تصميم 3D Pill) -->
+    <div class="theme-switch-wrapper">
+        <div id="theme-toggle" class="theme-switch">
+            <div class="theme-switch-knob">
+                <span class="theme-switch-icon sun">☀️</span>
+                <span class="theme-switch-icon moon">🌙</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- خلفية مضيئة (Blobs) -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+
+    <div class="hero-section">
+        <h1 id="store-title-display">بوتيك الأناقة</h1>
+        <p id="store-subtitle-display">أحدث صيحات الموضة بين يديك</p>
+        
+        <!-- شريط البحث مع قائمة منسدلة زجاجية -->
+        <div class="search-container-3d">
+            <div class="search-inner">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="ابحث عن منتج (بالاسم أو الوصف)...">
+            </div>
+            <div id="search-dropdown" class="search-dropdown-3d" style="display: none;">
+                <!-- النتائج ستظهر هنا -->
+            </div>
+        </div>
+    </div>
+
+    <div class="store-container glass-panel">
+        <h2 style="margin-bottom: 20px; font-size: 1.8rem; font-weight: bold;">أحدث الموديلات ✨</h2>
+        
+        <!-- لوحة الإحصائيات -->
+        <div class="stats-dashboard" style="margin-bottom: 30px;">
+            <div class="stat-card">
+                <h3 id="stat-total-products">0</h3>
+                <p>📦 إجمالي المنتجات</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="stat-avg-rating">0</h3>
+                <p>⭐ متوسط التقييم</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="stat-top-selling">-</h3>
+                <p>🏆 الأكثر مبيعاً</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="stat-low-stock">0</h3>
+                <p>⚠️ منتجات منخفضة المخزون</p>
+            </div>
+        </div>
+        
+        <!-- فلترة المنتجات - زجاجية محسنة -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label>💰 السعر من</label>
+                <input type="number" id="filter-min-price" placeholder="أقل سعر" step="1">
+            </div>
+            <div class="filter-group">
+                <label>💰 السعر إلى</label>
+                <input type="number" id="filter-max-price" placeholder="أقصى سعر" step="1">
+            </div>
+            <div class="filter-group">
+                <label>📏 المقاس</label>
+                <select id="filter-size">
+                    <option value="all">الكل</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>⭐ التقييم</label>
+                <select id="filter-rating">
+                    <option value="all">الكل</option>
+                    <option value="4">4 نجوم فأكثر</option>
+                    <option value="3">3 نجوم فأكثر</option>
+                    <option value="2">2 نجوم فأكثر</option>
+                    <option value="1">1 نجمة فأكثر</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>&nbsp;</label>
+                <button id="reset-filters" class="btn btn-glass">🔄 إعادة ضبط</button>
+            </div>
+        </div>
+        
+        <div id="customer-products" class="products-grid">
+            <!-- المنتجات ستظهر هنا -->
+        </div>
+        
+        <div id="empty-state" style="display: none; padding: 60px; text-align: center;">
+            <h2>😔 لا توجد منتجات حالياً</h2>
+            <p style="margin-top: 10px; opacity: 0.7;">سيتم إضافة منتجات جديدة قريباً</p>
+        </div>
+        
+        <!-- Pagination -->
+        <div id="pagination-container" class="pagination" style="display: none;"></div>
+    </div>
+
+    <!-- نافذة تفاصيل المنتج المنبثقة -->
+    <div id="product-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button id="close-modal" class="close-glass-btn" style="position:absolute; top: 15px; left: 15px; border-radius: 50%; width: 40px; height: 40px; padding: 0; font-size: 1.2rem; z-index: 10; cursor: pointer;">✕</button>
+            <div id="modal-details" style="width: 100%;">
+                <!-- محتوى النافذة من الجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية الإشعارات -->
+    <div class="toast-container"></div>
+
+    <style>
+        .close-glass-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .close-glass-btn:hover {
+            background: rgba(239, 68, 68, 0.8);
+            border-color: #ef4444;
+            transform: rotate(90deg) scale(1.1);
+        }
+        body.light-mode .close-glass-btn {
+            background: rgba(0,0,0,0.08);
+            border-color: rgba(0,0,0,0.15);
+            color: #1e293b;
+        }
+        body.light-mode .close-glass-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        /* تحسين القائمة المنسدلة للبحث */
+        .search-dropdown-3d {
+            scrollbar-width: thin;
+        }
+        .search-dropdown-3d::-webkit-scrollbar {
+            width: 5px;
+        }
+        .search-dropdown-3d::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        .search-dropdown-3d::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+        
+        /* تحسين القوائم المنسدلة للفلاتر */
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+            background-size: 14px;
+        }
+        body.light-mode select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+        }
+        
+        /* تحسين خيارات القوائم المنسدلة */
+        select option {
+            background: #1e293b;
+            color: white;
+        }
+        body.light-mode select option {
+            background: white;
+            color: #1e293b;
+        }
+        
+        /* تحسين زر إعادة الضبط */
+        #reset-filters {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        #reset-filters:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        body.light-mode #reset-filters {
+            background: rgba(0,0,0,0.05);
+            border-color: rgba(0,0,0,0.15);
+            color: #1e293b;
+        }
+        body.light-mode #reset-filters:hover {
+            background: rgba(0,0,0,0.1);
+        }
+    </style>
+
+    <script>
+        // تصدير الدوال للنطاق العام
+        window.changeMainImage = function(element, src) {
+            const mainImg = document.getElementById('modal-main-img');
+            if (mainImg) mainImg.src = src;
+            document.querySelectorAll('.thumbnail-img').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        };
+        window.updateSelectedSize = function(label) {
+            document.querySelectorAll('#modal-size-selector .size-badge').forEach(b => {
+                b.classList.remove('active-size');
+            });
+            const span = label.querySelector('.size-badge');
+            if(span) span.classList.add('active-size');
+        };
+    </script>
+    <script src="customer.js"></script>
+</body>
+</html>
